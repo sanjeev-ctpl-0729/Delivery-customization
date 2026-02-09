@@ -8,6 +8,7 @@ query CartDeliveryOptionsTransformRunInput {
     deliveryGroups {
       deliveryOptions {
         handle
+        title
         cost {
           amount
         }
