@@ -103,42 +103,85 @@ export function cartDeliveryOptionsTransformRun(input) {
   //   operations
   // };
 
-  // 3. Hide delivery options with cost greater than $10
-  /** @type {CartDeliveryOptionsTransformRunResult['operations']} */
-  const operations = [];
+  // // 3. Hide delivery options with cost greater than $10
+  // /** @type {CartDeliveryOptionsTransformRunResult['operations']} */
+  // const operations = [];
 
-  // Get all delivery groups
-  const deliveryGroups = input?.cart?.deliveryGroups ?? [];
+  // // Get all delivery groups
+  // const deliveryGroups = input?.cart?.deliveryGroups ?? [];
 
-  // Process each delivery group
-  deliveryGroups.forEach((group) => {
-    const deliveryOptions = group?.deliveryOptions ?? [];
+  // // Process each delivery group
+  // deliveryGroups.forEach((group) => {
+  //   const deliveryOptions = group?.deliveryOptions ?? [];
     
-    if (deliveryOptions.length === 0) {
-      return;
-    }
+  //   if (deliveryOptions.length === 0) {
+  //     return;
+  //   }
 
-    // Check each delivery option
-    deliveryOptions.forEach((option) => {
-      const handle = option.handle || "";
-      const amount = parseFloat(option.cost?.amount || 0);
+  //   // Check each delivery option
+  //   deliveryOptions.forEach((option) => {
+  //     const handle = option.handle || "";
+  //     const amount = parseFloat(option.cost?.amount || 0);
 
-      // Hide if cost is greater than $10
-      if (amount > 15) {
-        operations.push({
-          deliveryOptionHide: {
-            deliveryOptionHandle: handle
-          }
-        });
-      }
-    });
-  });
+  //     // Hide if cost is greater than $10
+  //     if (amount > 15) {
+  //       operations.push({
+  //         deliveryOptionHide: {
+  //           deliveryOptionHandle: handle
+  //         }
+  //       });
+  //     }
+  //   });
+  // });
 
-  if (operations.length === 0) {
-    return NO_CHANGES;
-  }
+  // if (operations.length === 0) {
+  //   return NO_CHANGES;
+  // }
 
-  return {
-    operations
-  };
+  // return {
+  //   operations
+  // };
+
+  // // 5. Custom Reorder delivery options - move "Express" to first position
+  // /** @type {CartDeliveryOptionsTransformRunResult['operations']} */
+  // const operations = [];
+
+  // // Get all delivery groups
+  // const deliveryGroups = input?.cart?.deliveryGroups ?? [];
+
+  // // Process each delivery group
+  // deliveryGroups.forEach((group) => {
+  //   const deliveryOptions = group?.deliveryOptions ?? [];
+    
+  //   if (deliveryOptions.length === 0) {
+  //     return;
+  //   }
+
+  //   // Find delivery options with "Express" in the title and move to position 0
+  //   deliveryOptions.forEach((option, currentIndex) => {
+  //     const title = option.title || "";
+  //     const handle = option.handle || "";
+
+  //     // Check if title contains "Express" (case-insensitive)
+  //     if (title.toLowerCase().includes("express")) {
+  //       // Only move if it's not already at position 0
+  //       if (currentIndex !== 0) {
+  //         operations.push({
+  //           deliveryOptionMove: {
+  //             deliveryOptionHandle: handle,
+  //             index: 0
+  //           }
+  //         });
+  //       }
+  //     }
+  //   });
+  // });
+
+  // if (operations.length === 0) {
+  //   return NO_CHANGES;
+  // }
+
+  // return {
+  //   operations
+  // };
 };

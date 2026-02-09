@@ -9,6 +9,8 @@ query CartDeliveryOptionsTransformRunInput {
       deliveryOptions {
         handle
         title
+        code
+        description
         cost {
           amount
         }
