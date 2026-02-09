@@ -1,0 +1,53 @@
+{
+  "payload": {
+    "export": "cart-delivery-options-transform-run",
+    "target": "cart.delivery-options.transform.run",
+    "input": {
+      "deliveryCustomization": {
+        "metafield": null
+      },
+      "cart": {
+        "deliveryGroups": [
+          {
+            "deliveryOptions": [
+              {
+                "handle": "standard-shipping",
+                "cost": {
+                  "amount": "5.00"
+                }
+              },
+              {
+                "handle": "express-shipping",
+                "cost": {
+                  "amount": "15.00"
+                }
+              },
+              {
+                "handle": "economy-shipping",
+                "cost": {
+                  "amount": "3.00"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "deliveryOptionMove": {
+            "deliveryOptionHandle": "express-shipping",
+            "index": 0
+          }
+        },
+        {
+          "deliveryOptionMove": {
+            "deliveryOptionHandle": "economy-shipping",
+            "index": 2
+          }
+        }
+      ]
+    }
+  }
+}
